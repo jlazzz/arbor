@@ -1,0 +1,10 @@
+# Dependabot opens PRs into develop when dependencies have updates.
+# Add the pip (directory "/api"), docker and gomod (directory "/controller")
+# entries once those folders contain a pyproject.toml, Dockerfile or go.mod.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly

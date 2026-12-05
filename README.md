@@ -40,3 +40,7 @@ See [docs/setup-mac.md](docs/setup-mac.md). How work is done in this repo: [CONT
 ## Results
 
 Measured numbers will be published in [docs/benchmarks.md](docs/benchmarks.md) as each stage lands.
+
+## License and security
+
+Licensed under the [Apache License 2.0](LICENSE). To report a vulnerability, see [SECURITY.md](SECURITY.md).
