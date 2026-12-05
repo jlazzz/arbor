@@ -1,0 +1,15 @@
+tap "hashicorp/tap"
+
+brew "git"
+brew "gh"
+brew "kind"
+brew "kubernetes-cli"
+brew "helm"
+brew "k9s"
+brew "uv"
+brew "go"
+brew "k6"
+brew "hashicorp/tap/terraform"
+
+cask "orbstack"
+cask "gcloud-cli"

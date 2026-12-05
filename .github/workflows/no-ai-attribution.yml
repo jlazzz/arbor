@@ -1,0 +1,25 @@
+name: No AI attribution
+
+on:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check commit messages and PR body
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          pattern='co-authored-by:.*(claude|anthropic)|generated with .*claude'
+          if git log --format=%B "$BASE..$HEAD" | grep -iqE "$pattern"; then
+            echo "A commit message contains AI attribution."; exit 1
+          fi
+          if printf '%s' "$BODY" | grep -iqE "$pattern"; then
+            echo "The PR description contains AI attribution."; exit 1
+          fi
